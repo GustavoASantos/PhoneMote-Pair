@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: sh build.sh
+
+      # The zip holds one PhoneMotePair folder, to drop into apps/ on the Wii's SD card.
+      - name: Package
+        run: cd dist/apps && zip -r "$GITHUB_WORKSPACE/PhoneMotePair.zip" PhoneMotePair
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' meta.xml)
+          # A push that doesn't change the version in meta.xml replaces that version's release.
+          gh release delete "v$version" --cleanup-tag --yes || true
+          gh release create "v$version" PhoneMotePair.zip \
+            --target "$GITHUB_SHA" \
+            --title "PhoneMote Pair $version" \
+            --generate-notes --latest

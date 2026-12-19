@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<app version="1">
+  <name>PhoneMote Pair</name>
+  <coder>Gustavo</coder>
+  <version>1.0</version>
+  <short_description>Your Android phone as a Wii Remote</short_description>
+  <long_description>Pairs an Android phone running PhoneMote as a registered Wii Remote. This only needs to be done once per phone. Afterwards the phone reconnects to the System Menu and games like a real remote.</long_description>
+  <ahb_access/>
+</app>
